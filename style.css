@@ -1,0 +1,135 @@
+html {
+    scroll-behavior: smooth;
+}
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+@import url('https://googleapis.com');/*Importa tipos de letras do google*/
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f4f4f9;
+    color: #333333;
+}
+
+/*Vamos para as configurações especificas de cada item em nosso html*/
+.topo {
+    background-color: #1e1e2f;
+    color: #f3adad;
+    padding: 16px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-self: center;
+    position: sticky; /*Da poder de "adesivo" para a barra grudar na tela ao rolar*/
+    top: 0; /*Gruda bem no topo da tela(distancia zero)*/
+}
+
+.menu a {
+    color: #faf0f0;
+    text-decoration: none; /*Apaga o sublinhado do texto*/
+    margin-left: 20px;
+    font-weight: bold; /*Deixa as letras em negrito*/
+}
+/* O :hover cria um efeito de sua escolha no elemento em que o mouse passar */
+.menu a:hover {
+    color: #00d4ff;
+}
+
+/* Vamos modificar a caixa principal e suas seções*/
+
+.container {
+    max-width: 1000px; /*Largura maxima no estilo do nosso projeto*/
+    margin: 0 auto; /*Centraliza a caixa bem no meio da tela*/
+    padding: 20px; /*Em nosso projeto é um respiro por dentro da borda*/
+}
+
+.secao-loja {
+    margin-bottom: 50px; /* Deixa um espaço abaixo de cada seção*/
+    scroll-margin-top: 80px; /*Faz o pulo do link parar antes do nosso header*/
+}
+
+.secao-loja h2 {
+    margin-bottom: 20px;/* Afasta o titulo dos itens da nossa seção*/
+    border-left: 5px solid #1e1e2f;/*Desenha um risco grosso a esquerda do titulo*/
+    padding-left: 10px; /*Afasta as letras do titulo desse risco*/
+}
+
+/*Vamos estilizar em grade a nossa div colocando 3x2 (coluna x linha)*/
+.grade-produto {
+    display: grid;/*Liga o modo grade ao inves de somente coluna do flex*/
+    grid-template-columns: 1fr 1fr 1fr; /*Divide em 3 colunas iguais*/
+    gap: 20px; /*Cria um espaco entre cada coluna e linha*/
+}
+
+/*Vamos estilizar agora os produtos colocando eles em cards dentro da nossa plataforma*/
+.card {
+    background-color: rgba(248, 248, 104, 0.575);
+    padding: 15px; /*Espaço interno entre a borda e o conteúdo*/
+    border-radius: 8px; /*Arredonda as quinas*/
+    text-align: center; /*Centraliza textos*/
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); /* Desenha um sombreado suave atras do card*/
+}
+.card img {
+    width: 100%; /*Faz a foto ocupar toda a largura do cartão*/
+    height: 200px; /*Trava a altura da foto em 200px*/
+    object-fit: cover; /*Recorta as sobras para a foto não ficar esticada*/
+    border-radius: 6px;
+    margin-bottom: 10px; /*Da um folego na parte de baixo da foto*/ 
+}
+
+.card h3 {
+    font-size: 1.1rem; /*Deixa a letra um pouco maior que o tamanho padrão correspondente que no caso é o h3*/
+    margin-bottom: 6px; /*Alivio na parte de baixo do texto*/
+}
+
+.preco {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #f3adad;
+    margin-bottom: 12px;
+}
+
+.btn-comprar {
+    display: inline-block; /*Faz o link ganhar altura e largura como uma caixa*/
+    background-color: #1e1e2f;
+    color: #f3adad;
+    text-decoration: none; /*Tira o sublinhado do link*/
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 0.9rem; /*90% do tamanho padrão da letra*/
+}
+.btn-comprar:hover {
+    background-color: #00d4ff;
+    cursor: pointer; /*Muda o ponteiro do mouse para a maozinha ao passar em cima*/
+    /*wait, progress, help, none, not-allowed, text, vertical-text, crosshair, cell, etc...*/
+}
+
+/*Responsividade é adaptar o grafismo do site para varios tamanhos de tela sem bagunçar o conteúdo da pagina*/
+@media (max-width: 768px) {
+    /*Vamos mudar a grade para duas coluna*/
+    .grade-produto {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+@media (max-width: 480px) {
+    .topo{
+        /*pega nosso header e coloca em coluna*/
+        flex-direction: column;
+        gap: 10px;
+    }
+    /*Centraliza os links <a> do menu no smartphone*/
+    .menu a {
+        margin: 0 8px; /*Tira a margem só da esquerda e coloca 8px dos dois lados*/
+    }
+    /*Mudamos a grade dos produtos para apenas 1 coluna no celular*/
+    .grade-produto {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 50px) {
+
+}
